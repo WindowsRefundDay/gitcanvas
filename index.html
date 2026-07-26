@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>gitcanvas — Choose an Account</title>
+  
+  <!-- GrapesJS Core Stylesheet -->
+  <link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+  
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="studio-body visual-mode-active">
+  
+  <!-- Google Material 3 "Choose an Account" Department Login Screen Overlay -->
+  <div class="login-screen-overlay" id="loginScreen">
+    <div class="google-account-card">
+      <div class="account-card-header">
+        <h1 class="brand-title-sm">gitcanvas</h1>
+        <h2 class="choose-account-title">Choose an account</h2>
+        <p class="choose-account-subtitle">Select your department identity to access assigned web pages.</p>
+      </div>
+
+      <!-- Vertical Stack Account Selector (Google SSO List Standard) -->
+      <div class="google-account-list">
+        
+        <!-- Account 1: Jane Smith (Finance) -->
+        <div class="google-account-row dept-card" data-dept="finance">
+          <div class="account-avatar bg-finance">JS</div>
+          <div class="account-info">
+            <strong class="account-name">Jane Smith</strong>
+            <span class="account-email">jane.smith@gitcanvas.internal</span>
+            <span class="account-dept-tag finance">Finance & Accounting</span>
+          </div>
+          <div class="account-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+        <!-- Account 2: Carlos Mendez (Marketing) -->
+        <div class="google-account-row dept-card" data-dept="marketing">
+          <div class="account-avatar bg-marketing">CM</div>
+          <div class="account-info">
+            <strong class="account-name">Carlos Mendez</strong>
+            <span class="account-email">carlos.mendez@gitcanvas.internal</span>
+            <span class="account-dept-tag marketing">Marketing & Product</span>
+          </div>
+          <div class="account-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+        <!-- Account 3: Sarah Jenkins (HR) -->
+        <div class="google-account-row dept-card" data-dept="hr">
+          <div class="account-avatar bg-hr">SJ</div>
+          <div class="account-info">
+            <strong class="account-name">Sarah Jenkins</strong>
+            <span class="account-email">sarah.jenkins@gitcanvas.internal</span>
+            <span class="account-dept-tag hr">HR & Operations</span>
+          </div>
+          <div class="account-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+        <!-- Account 4: Alex Rivera (Admin) -->
+        <div class="google-account-row dept-card" data-dept="admin">
+          <div class="account-avatar bg-admin">AR</div>
+          <div class="account-info">
+            <strong class="account-name">Alex Rivera</strong>
+            <span class="account-email">alex.rivera@gitcanvas.internal</span>
+            <span class="account-dept-tag admin">Engineering / Admin</span>
+          </div>
+          <div class="account-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="account-card-footer">
+        <button class="btn-use-another" id="btnUseAnotherAccount">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Use another department account</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2-TIER HEADER SYSTEM -->
+  <header class="studio-header">
+    <div class="header-left">
+      <div class="brand-logo">
+        <span class="brand-title">gitcanvas</span>
+      </div>
+
+      <!-- Logged-in User Profile Header Chip -->
+      <div class="user-profile-header" id="userProfileHeader">
+        <div class="user-avatar-sm" id="userAvatarSm">JS</div>
+        <div class="user-header-text">
+          <span class="user-header-name" id="userHeaderName">Jane Smith</span>
+          <span class="user-dept-badge" id="userDeptBadge">Finance</span>
+        </div>
+        <button class="btn-logout" id="btnLogout" title="Switch User / Logout">Logout</button>
+      </div>
+
+      <div class="project-info">
+        <span class="project-name" id="projectName">Finance Department Report</span>
+        <span class="status-indicator"><span class="dot"></span> Real-time sync</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn-primary btn-pr" id="btnSubmitPrModal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+        Submit Pull Request
+      </button>
+    </div>
+  </header>
+
+  <!-- Sub-Toolbar Ribbon -->
+  <nav class="studio-subtoolbar">
+    <div class="ribbon-left">
+      <div class="persona-switcher">
+        <button class="persona-btn active" id="btnPersonaVisual" data-persona="visual">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Wix Visual Editor
+        </button>
+        <button class="persona-btn" id="btnPersonaDev" data-persona="dev">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Developer Mode
+        </button>
+      </div>
+
+      <div class="history-controls">
+        <button class="icon-btn-text" id="btnUndo" title="Undo change (Cmd+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+          Undo
+        </button>
+        <button class="icon-btn-text" id="btnRedo" title="Redo change (Cmd+Shift+Z)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+          Redo
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-center">
+      <div class="mode-switcher">
+        <button class="mode-btn active" id="btnModePreview" data-mode="preview">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Live Canvas
+        </button>
+        <button class="mode-btn" id="btnModeCode" data-mode="code">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code View
+        </button>
+        <button class="mode-btn" id="btnModeDiff" data-mode="diff">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>
+          Real-Time Git Diff <span class="diff-badge" id="diffBadgeCount">+0 -0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-right">
+      <div class="viewport-controls">
+        <button class="icon-btn active" id="vpDesktop" title="Desktop View (100%)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </button>
+        <button class="icon-btn" id="vpTablet" title="Tablet View (768px)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </button>
+        <button class="icon-btn" id="vpMobile" title="Mobile View (375px)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <div class="studio-workspace" id="workspace">
+
+    <!-- WIX-STYLE LEFT FLOATING DOCK TOOLBAR -->
+    <nav class="wix-left-dock" id="wixLeftDock">
+      <button class="dock-btn active" id="dockBtnAdd" title="Add Component Blocks (+)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Add</span>
+      </button>
+
+      <button class="dock-btn" id="dockBtnStyle" title="Customize Colors & Fonts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.18-.85-.46-1.15-.27-.31-.44-.72-.44-1.18 0-.92.78-1.67 1.7-1.67h2.5c2.76 0 5-2.24 5-5 0-5.52-4.48-9.37-10-9.37z"/></svg>
+        <span>Style</span>
+      </button>
+
+      <button class="dock-btn" id="dockBtnMedia" title="Media & Image Picker">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Media</span>
+      </button>
+
+      <button class="dock-btn" id="dockBtnTraits" title="Links & Element Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Links</span>
+      </button>
+
+      <button class="dock-btn" id="dockBtnStructure" title="Page Section Tree">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Tree</span>
+      </button>
+    </nav>
+    
+    <!-- Left Sidebar (Collapsible in Visual Mode) -->
+    <aside class="left-sidebar" id="leftSidebar">
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">AI Engine Settings</h3>
+        <div class="form-group">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect" class="studio-select">
+            <option value="gemini-3-pro">Gemini 3 Pro (High Precision)</option>
+            <option value="gemini-2.5-flash" selected>Gemini 2.5 Flash (Fast)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div class="label-with-val">
+            <label for="tempSlider">Creativity / Temp</label>
+            <span id="tempValue">0.7</span>
+          </div>
+          <input type="range" id="tempSlider" min="0" max="2" step="0.1" value="0.7" class="studio-range">
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-title">System Guidelines</h3>
+        <textarea id="sysInstructions" class="studio-textarea" rows="3">Ensure clean Material 3 visual hierarchy, WCAG AA contrast compliance, responsive table layouts, and executive-ready typography.</textarea>
+      </div>
+
+      <div class="sidebar-section files-section">
+        <h3 class="sidebar-title">Department Pages & Permissions</h3>
+        <div class="file-tree" id="fileTree">
+          <div class="file-item active" data-file="finance_q3_report.html" data-dept="finance">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#81c995" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            <span>finance_q3_report.html</span>
+            <span class="file-perm-badge">Finance</span>
+          </div>
+          <div class="file-item" data-file="marketing_launch.html" data-dept="marketing">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7cacff" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            <span>marketing_launch.html</span>
+            <span class="file-perm-badge">Marketing</span>
+          </div>
+          <div class="file-item" data-file="hr_directory.html" data-dept="hr">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c3b1e1" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            <span>hr_directory.html</span>
+            <span class="file-perm-badge">HR</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Developer Chat Studio Panel (Collapsible in Visual Mode) -->
+    <main class="chat-panel" id="chatPanel">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-bubble ai-bubble">
+          <div class="bubble-header">
+            <span class="ai-avatar">
+              <svg class="gemini-spark-sm" viewBox="0 0 24 24" fill="none"><path d="M12 0C12 6.62742 6.62742 12 0 12C6.62742 12 17.3726 12 24 12C17.3726 12 12 6.62742 12 0Z" fill="#7CACF8"/></svg>
+              Gemini 2.5 Assistant
+            </span>
+            <span class="time-stamp">11:20</span>
+          </div>
+          <div class="bubble-content">
+            Authenticated as <strong id="chatUserDisplay">Jane Smith [Finance]</strong>. Welcome to <strong>gitcanvas</strong>!
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-container">
+        <form class="prompt-form" id="promptForm">
+          <div class="input-wrapper">
+            <textarea id="promptInput" placeholder="Ask AI to generate a complete section or modify page structure..." rows="2"></textarea>
+            <div class="input-actions">
+              <button type="submit" class="btn-send" id="btnSendPrompt">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Generate
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Main Stage Panel -->
+    <section class="stage-panel" id="stagePanel">
+      
+      <!-- Stage View 1: Live Visual Preview Canvas -->
+      <div class="stage-view active" id="viewPreview">
+        <div class="iframe-container-wrapper" id="iframeWrapper">
+          <div id="gjs"></div>
+        </div>
+      </div>
+
+      <!-- Stage View 2: Code Viewer -->
+      <div class="stage-view" id="viewCode">
+        <div class="code-editor-bar">
+          <span class="active-file-tab" id="currentFileName">finance_q3_report.html</span>
+          <button class="btn-link-sm" id="btnCopyCode">Copy Source HTML</button>
+        </div>
+        <pre class="code-pre"><code id="codeViewer" class="language-html"></code></pre>
+      </div>
+
+      <!-- Stage View 3: Real-Time Git Diff Viewer -->
+      <div class="stage-view" id="viewDiff">
+        <div class="diff-header-bar">
+          <span>Real-Time Git Line Diff (Calculated Live from Visual Edits)</span>
+          <span class="diff-file-tag" id="liveDiffStatus">Live Diff Active</span>
+        </div>
+        <pre class="diff-pre"><code id="diffViewer"></code></pre>
+      </div>
+
+    </section>
+
+    <!-- Wix-Style Sidebar Drawer -->
+    <aside class="component-drawer-sidebar open" id="componentDrawer">
+      <div class="drawer-header">
+        <div class="drawer-title" id="drawerTitleText">
+          Add Elements
+        </div>
+        <button class="icon-btn-sm" id="btnCloseDrawer">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        
+        <!-- Panel 1: Visual Add Elements Grid -->
+        <div id="panelAddElements" class="drawer-tab-content active">
+          <div class="wix-category">
+            <h4 class="category-title">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              Finance & Data Blocks
+            </h4>
+            <div class="wix-cards-grid">
+              <div class="wix-elem-card" data-element="kpi-card">
+                <div class="wix-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cacff" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <div class="wix-card-info">
+                  <strong>KPI Stat Card</strong>
+                  <small>Revenue metric & trend tile</small>
+                </div>
+                <button class="btn-add-chip">+ Add</button>
+              </div>
+
+              <div class="wix-elem-card" data-element="finance-table">
+                <div class="wix-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cacff" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <div class="wix-card-info">
+                  <strong>Revenue Table</strong>
+                  <small>Financial budget vs actuals</small>
+                </div>
+                <button class="btn-add-chip">+ Add</button>
+              </div>
+
+              <div class="wix-elem-card" data-element="exec-quote">
+                <div class="wix-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cacff" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="wix-card-info">
+                  <strong>CFO Quote Callout</strong>
+                  <small>Executive statement box</small>
+                </div>
+                <button class="btn-add-chip">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="wix-category">
+            <h4 class="category-title">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              Text & Titles
+            </h4>
+            <div class="wix-cards-grid">
+              <div class="wix-elem-card" data-element="hero-title">
+                <div class="wix-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cacff" stroke-width="2"><path d="M4 12h8"/><path d="M4 18V6"/><path d="M12 18V6"/><path d="M17 12l3-3v9"/></svg>
+                </div>
+                <div class="wix-card-info">
+                  <strong>Section Headline</strong>
+                  <small>Large bold title</small>
+                </div>
+                <button class="btn-add-chip">+ Add</button>
+              </div>
+
+              <div class="wix-elem-card" data-element="paragraph">
+                <div class="wix-card-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cacff" stroke-width="2"><path d="M13 4v16"/><path d="M17 4v16"/><path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13"/></svg>
+                </div>
+                <div class="wix-card-info">
+                  <strong>Body Paragraph</strong>
+                  <small>Standard commentary text</small>
+                </div>
+                <button class="btn-add-chip">+ Add</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Custom Styles Panel -->
+        <div id="panelCustomizeStyles" class="drawer-tab-content hidden">
+          <div id="gjs-styles-custom"></div>
+        </div>
+
+        <!-- Panel 3: Visual Media & Asset Manager -->
+        <div id="panelMediaAssets" class="drawer-tab-content hidden">
+          <div class="wix-category">
+            <h4 class="category-title">Enterprise Stock Media Library</h4>
+            <div class="wix-cards-grid">
+              <div class="wix-elem-card asset-card" data-img-url="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80">
+                <div class="asset-preview" style="background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=120&q=80');"></div>
+                <div class="wix-card-info">
+                  <strong>Executive Boardroom</strong>
+                  <small>High-res team header</small>
+                </div>
+                <button class="btn-add-chip btn-apply-asset">Apply</button>
+              </div>
+
+              <div class="wix-elem-card asset-card" data-img-url="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80">
+                <div class="asset-preview" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=120&q=80');"></div>
+                <div class="wix-card-info">
+                  <strong>Financial Analytics Chart</strong>
+                  <small>Revenue dashboard graphic</small>
+                </div>
+                <button class="btn-add-chip btn-apply-asset">Apply</button>
+              </div>
+
+              <div class="wix-elem-card asset-card" data-img-url="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80">
+                <div class="asset-preview" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=120&q=80');"></div>
+                <div class="wix-card-info">
+                  <strong>Executive Officer Avatar</strong>
+                  <small>Leadership photo</small>
+                </div>
+                <button class="btn-add-chip btn-apply-asset">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Links & Trait Settings Manager -->
+        <div id="panelTraitsSettings" class="drawer-tab-content hidden">
+          <div class="wix-category">
+            <h4 class="category-title">Link & Element Attributes</h4>
+            <div class="form-group">
+              <label for="traitHref">Destination URL (href)</label>
+              <input type="text" id="traitHref" class="studio-input" placeholder="https://example.com/report.pdf">
+            </div>
+            <div class="form-group">
+              <label for="traitTarget">Open Link Mode</label>
+              <select id="traitTarget" class="studio-select">
+                <option value="_self">Same Window (_self)</option>
+                <option value="_blank">New Tab (_blank)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="traitAlt">Image Description (alt tag)</label>
+              <input type="text" id="traitAlt" class="studio-input" placeholder="Q3 Financial Revenue Growth Graph">
+            </div>
+            <button class="btn-primary" id="btnSaveTraits" style="margin-top: 10px; width: 100%; justify-content: center;">Save Attributes</button>
+          </div>
+        </div>
+
+        <!-- Panel 5: Structure & Page Outline Tree -->
+        <div id="panelStructureTree" class="drawer-tab-content hidden">
+          <div class="wix-category">
+            <h4 class="category-title">Page Outline Tree</h4>
+            <div class="structure-tree-list" id="structureTreeList">
+              <!-- Dynamically populated page structure tree -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Pull Request Submission Modal Overlay -->
+  <div class="modal-backdrop hidden" id="prModalBackdrop">
+    <div class="pr-modal-card">
+      <div class="pr-modal-header">
+        <div class="pr-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CACF8" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+          Submit Pull Request to Engineering
+        </div>
+        <button class="icon-btn-sm" id="btnClosePrModal">✕</button>
+      </div>
+
+      <div class="pr-modal-body">
+        <div class="form-group">
+          <label for="prTitleInput">Pull Request Title</label>
+          <input type="text" id="prTitleInput" class="studio-input" value="feat(finance): Update Q3 Executive Financial Report & KPI Metrics">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prBranchSelect">Target Branch</label>
+            <select id="prBranchSelect" class="studio-select">
+              <option value="main">main (Production)</option>
+              <option value="staging">staging (QA Preview)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prAuthorInput">Author / Department</label>
+            <input type="text" id="prAuthorInput" class="studio-input" value="Jane Smith (Finance Team)">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prSummaryText">Automated Change Summary</label>
+          <textarea id="prSummaryText" class="studio-textarea" rows="4">### Summary of Visual Website Edits (gitcanvas):
+- Updated Q3 Gross Quarterly Revenue and Operating Margin KPI cards
+- Polished Executive Commentary text with formal financial terminology
+- Synced updated revenue breakdown table DOM structure
+- Created feature branch: `finance/q3-report-updates-july26`</textarea>
+        </div>
+
+        <div class="pr-diff-chip">
+          <span>Live Real-Time Git Diff:</span>
+          <span class="green" id="modalDiffAdd">+14 lines added</span>
+          <span class="red" id="modalDiffDel">-3 lines deleted</span>
+        </div>
+      </div>
+
+      <div class="pr-modal-footer">
+        <button class="btn-secondary" id="btnCancelPr">Cancel</button>
+        <button class="btn-primary btn-pr-submit" id="btnConfirmSubmitPr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Submit PR #42 for Review
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pull Request Success Notification Toast -->
+  <div class="pr-success-toast hidden" id="prSuccessToast">
+    <div class="toast-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#81c995" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    </div>
+    <div class="toast-content">
+      <strong>Pull Request #42 Created Successfully!</strong>
+      <p>Branch <code>finance/q3-report-updates-july26</code> has been submitted. Engineering team notified for review.</p>
+    </div>
+    <button class="btn-link-toast" id="btnViewPrGithub">
+      View PR on GitHub
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </button>
+    <button class="icon-btn-sm" id="btnCloseToast">✕</button>
+  </div>
+
+  <!-- GrapesJS Core JavaScript Library -->
+  <script src="https://unpkg.com/grapesjs/dist/grapes.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
